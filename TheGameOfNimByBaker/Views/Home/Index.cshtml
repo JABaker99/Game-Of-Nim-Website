@@ -1,8 +1,39 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model TheGameOfNimByBaker.Models.NimGame
+
+@{
+    ViewData["Title"] = "The Game of Nim by Jacob Baker";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="game-container">
+    <h1>The Game of Nim</h1>
+    <p class="message @(Model.Message.Contains("win", StringComparison.OrdinalIgnoreCase) ? "win" :
+                             Model.Message.Contains("lose", StringComparison.OrdinalIgnoreCase) ? "lose" : "")">
+        @Model.Message
+    </p>
+
+    <p>Avoid taking the last button to win!</p>
+
+    <p>Items remaining: <strong>@Model.Remaining</strong></p>
+
+    <form asp-action="TakeTurn" method="post">
+        <label for="itemsTaken">How many items will you take?</label><br />
+        <select name="itemsTaken" id="itemsTaken" @(Model.IsGameOver ? "disabled" : "")>
+            @for (int index = 1; index <= Math.Min(3, Model.Remaining); index++)
+            {
+                <option value="@index ">@index </option>
+            }
+        </select>
+        <button type="submit" class="btn" @(Model.IsGameOver ? "disabled" : "")>Take</button>
+    </form>
+
+    <form asp-action="Reset" method="post" style="margin-top:15px;">
+        <button type="submit" class="btn btn-secondary">New Game</button>
+    </form>
+
+    <div class="items-container">
+        @for (int i = 0; i < Model.Remaining; i++)
+        {
+            <img src="~/images/one-red-button.jpg" alt="red button" />
+        }
+    </div>
 </div>

@@ -1,31 +1,103 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  margin-bottom: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a1a40, #3d348b, #7678ed);
+    color: #fff;
+    font-family: "Poppins", Arial, sans-serif;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.game-container {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2.5rem;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    width: 90%;
+    max-width: 500px;
+    backdrop-filter: blur(10px);
+    animation: fadeIn 1s ease-in-out;
+    min-height: 500px;
+    min-width: 500px;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+h1, h2 {
+    font-family: "Press Start 2P", cursive;
+    color: #ffcc00;
+    text-shadow: 2px 2px #000;
+    margin-bottom: 1rem;
+}
+
+p {
+    font-size: 1.1rem;
+    margin: 10px 0;
+}
+
+button, .btn {
+    background: linear-gradient(90deg, #ff4081, #ff9100);
+    border: none;
+    color: #fff;
+    font-size: 1.1rem;
+    padding: 10px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+}
+
+button:hover, .btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(90deg, #ff9100, #ff4081);
+}
+
+.btn-secondary {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+}
+
+select {
+    font-size: 1rem;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    margin: 0 10px;
+    color: #333;
+}
+
+.items-container {
+    margin-top: 25px;
+}
+
+.items-container img {
+    width: 50px;
+    margin: 0 4px;
+    filter: drop-shadow(0 0 5px #ffcc00);
+    transition: transform 0.3s;
+}
+
+.items-container img:hover {
+    transform: translateY(-8px) rotate(-10deg);
+}
+
+.message {
+    font-size: 1.2rem;
+    padding: 8px;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    background: rgba(0,0,0,0.3);
+}
+
+.message.win {
+    color: #00ff99;
+    border: 2px solid #00ff99;
+}
+
+.message.lose {
+    color: #ff4d4d;
+    border: 2px solid #ff4d4d;
 }
